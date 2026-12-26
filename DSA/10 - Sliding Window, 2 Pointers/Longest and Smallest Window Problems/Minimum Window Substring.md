@@ -1,4 +1,4 @@
-# [76. Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
+# [Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
 
 ## Approach: Sliding Window + Two Pointers + Hash Map
 
