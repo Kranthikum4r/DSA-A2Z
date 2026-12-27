@@ -1,0 +1,111 @@
+# Implement Queue using Linked List
+
+[GeeksforGeeks – Implement Queue using Linked List](https://www.geeksforgeeks.org/problems/implement-queue-using-linked-list/1)
+
+## Approach: Using Linked List (Front and Rear Pointers)
+
+### Intuition
+
+- Implement a queue using a singly linked list.
+- Maintain two pointers: `front` and `rear`.
+- `front` points to the first node, while `rear` points to the last node.
+- Initially, set both pointers to `NULL`, indicating an empty queue.
+- Insert elements at the rear and delete elements from the front.
+- This follows the FIFO (First In, First Out) principle.
+- Maintain a `count` variable to track the number of elements.
+
+### Algorithm
+
+1. Initialize `front = rear = NULL` and `count = 0`.
+2. **isEmpty():** Return `true` if `front == NULL`.
+3. **enqueue(x):**
+   - Create a new node with value `x`.
+   - If the queue is empty, set both `front` and `rear` to the new node.
+   - Otherwise, connect `rear->next` to the new node and update `rear`.
+   - Increment `count`.
+4. **dequeue():**
+   - If the queue is empty, return.
+   - Store the current front node in a temporary pointer.
+   - Move `front` to the next node.
+   - If `front == NULL`, update `rear = NULL`.
+   - Delete the previous front node.
+   - Decrement `count`.
+5. **getFront():** Return `front->data` if the queue is not empty; otherwise, return `-1`.
+6. **size():** Return the current value of `count`.
+
+### Code
+```cpp
+class myQueue {
+public:
+    Node* front;
+    Node* rear;
+    int count;
+
+    myQueue() {
+        front = rear = NULL;
+        count = 0;
+    }
+
+    bool isEmpty() {
+        return front == NULL;
+    }
+
+    void enqueue(int x) {
+        Node* temp = new Node(x);
+
+        if(rear == NULL) {
+            front = rear = temp;
+        }
+        else {
+            rear->next = temp;
+            rear = temp;
+        }
+
+        count++;
+    }
+
+    void dequeue() {
+        if(front == NULL) return;
+
+        Node* temp = front;
+        front = front->next;
+
+        if(front == NULL) rear = NULL;
+
+        delete temp;
+        count--;
+    }
+
+    int getFront() {
+        if(front == NULL) return -1;
+        return front->data;
+    }
+
+    int size() {
+        return count;
+    }
+};
+```
+
+### Complexity Analysis
+
+| Operation | Time Complexity |
+|---|---|
+| enqueue() | O(1) |
+| dequeue() | O(1) |
+| getFront() | O(1) |
+| isEmpty() | O(1) |
+| size() | O(1) |
+
+- **Space Complexity:** O(n), where `n` is the number of elements in the queue.
+
+### Key Concepts
+
+- **Queue (FIFO):** First In, First Out.
+- **Front Pointer:** Points to the first element.
+- **Rear Pointer:** Points to the last element.
+- **Enqueue:** Insert a new node at the rear.
+- **Dequeue:** Delete the node from the front.
+- **Dynamic Memory Allocation:** Nodes are created dynamically using `new`.
+- **Memory Management:** Delete removed nodes using `delete` to avoid memory leaks.
+- **Empty Queue Handling:** When the last element is removed, both `front` and `rear` are reset to `NULL`.
